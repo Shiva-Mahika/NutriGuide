@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuide - Personalized Nutrition Advice</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --secondary: #f9a825;
+            --light: #f1f8e9;
+            --dark: #1b5e20;
+            --accent: #c5e1a5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("/api/placeholder/1200/600") center/cover no-repeat;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #f57f17;
+        }
+        
+        .main {
+            padding: 3rem 0;
+        }
+        
+        .section-heading {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+        
+        .section-heading h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(46,125,50,0.2);
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+        
+        .col {
+            flex: 1;
+            padding: 0 15px;
+            min-width: 300px;
+        }
+        
+        .result-container {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background-color: var(--light);
+            border-radius: 8px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .result-heading {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+        }
+        
+        .features {
+            padding: 3rem 0;
+            background-color: var(--light);
+        }
+        
+        .feature-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            max-width: 350px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links li {
+            margin: 0 1rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .macro-calculator {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .macro-calculator h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .macro-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .macro-form .form-group {
+            flex: 1;
+            min-width: 120px;
+            margin-bottom: 0;
+        }
+        
+        .macro-results {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .macro-chart {
+            display: flex;
+            margin-top: 1rem;
+            height: 30px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .macro-chart-segment {
+            height: 100%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .macro-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .macro-table th, .macro-table td {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .macro-table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 0.8rem 1.5rem;
+            background-color: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* For mobile devices */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .col {
+                flex: 100%;
+                margin-bottom: 1.5rem;
+            }
+            
+            .feature-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .macro-form .form-group {
+                flex: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span class="logo-icon">🥗</span> NutriGuide
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Personalized Nutrition Advice for Your Health Journey</h1>
+            <p>Get customized nutrition recommendations based on your age, health conditions, and personal needs. Our science-backed guidance helps you make informed dietary choices.</p>
+            <a href="#personalize" class="btn">Get Started</a>
+        </div>
+    </section>
+    
+    <section class="main" id="personalize">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Your Personalized Nutrition Plan</h2>
+                <p>Fill in your details to receive tailored nutrition advice</p>
+            </div>
+            
+            <div class="form-container">
+                <div class="tabs">
+                    <button class="tab active" data-tab="nutrition-plan">Nutrition Plan</button>
+                    <button class="tab" data-tab="macros-calculator">Calorie & Macronutrient Calculator</button>
+                </div>
+                
+                <div id="nutrition-plan-tab" class="tab-content active">
+                    <form id="nutrition-form">
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="age">Age</label>
+                                    <input type="number" id="age" class="form-control" min="1" max="120" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender">Gender</label>
+                                    <select id="gender" class="form-control">
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="weight">Weight (kg)</label>
+                                    <input type="number" id="weight" class="form-control" min="1" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="height">Height (cm)</label>
+                                    <input type="number" id="height" class="form-control" min="1" step="0.1">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="health-condition">Health Condition (if any)</label>
+                                    <select id="health-condition" class="form-control">
+                                        <option value="none">None</option>
+                                        <option value="diabetes">Diabetes</option>
+                                        <option value="hypertension">Hypertension</option>
+                                        <option value="cardiovascular">Cardiovascular Disease</option>
+                                        <option value="celiac">Celiac Disease</option>
+                                        <option value="ibs">Irritable Bowel Syndrome</option>
+                                        <option value="kidney">Kidney Disease</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="activity-level">Activity Level</label>
+                                    <select id="activity-level" class="form-control">
+                                        <option value="sedentary">Sedentary (little or no exercise)</option>
+                                        <option value="light">Lightly Active (light exercise 1-3 days/week)</option>
+                                        <option value="moderate">Moderately Active (moderate exercise 3-5 days/week)</option>
+                                        <option value="very">Very Active (hard exercise 6-7 days/week)</option>
+                                        <option value="extra">Extra Active (very hard exercise & physical job)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dietary-preference">Dietary Preference</label>
+                                    <select id="dietary-preference" class="form-control">
+                                        <option value="omnivore">Omnivore</option>
+                                        <option value="vegetarian">Vegetarian</option>
+                                        <option value="vegan">Vegan</option>
+                                        <option value="pescatarian">Pescatarian</option>
+                                        <option value="keto">Keto</option>
+                                        <option value="paleo">Paleo</option>
+                                        <option value="mediterranean">Mediterranean</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="generate-plan" class="btn" style="width: 100%;">Generate My Nutrition Plan</button>
+                    </form>
+                </div>
+                
+                <div id="macros-calculator-tab" class="tab-content">
+                    <div class="macro-calculator">
+                        <h3>Calculate Your Daily Calories & Macronutrients</h3>
+                        <form id="macro-form" class="macro-form">
+                            <div class="form-group">
+                                <label for="macro-age">Age</label>
+                                <input type="number" id="macro-age" class="form-control" min="1" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="macro-gender">Gender</label>
+                                <select id="macro-gender" class="form-control">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="macro-weight">Weight (kg)</label>
+                                <input type="number" id="macro-weight" class="form-control" min="1" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="macro-height">Height (cm)</label>
+                                <input type="number" id="macro-height" class="form-control" min="1" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="macro-activity">Activity Level</label>
+                                <select id="macro-activity" class="form-control">
+                                    <option value="1.2">Sedentary</option>
+                                    <option value="1.375">Lightly Active</option>
+                                    <option value="1.55">Moderately Active</option>
+                                    <option value="1.725">Very Active</option>
+                                    <option value="1.9">Extra Active</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="macro-goal">Goal</label>
+                                <select id="macro-goal" class="form-control">
+                                    <option value="maintain">Maintain Weight</option>
+                                    <option value="lose">Lose Weight</option>
+                                    <option value="gain">Gain Weight</option>
+                                </select>
+                            </div>
+                        </form>
+                        <button type="button" id="calculate-macros" class="btn" style="width: 100%;">Calculate</button>
+                        
+                        <div id="macro-results" class="macro-results">
+                            <h4>Your Daily Calorie Needs</h4>
+                            <p id="calorie-result">Loading...</p>
+                            
+                            <h4>Recommended Macronutrient Distribution</h4>
+                            <div class="macro-chart" id="macro-chart"></div>
+                            
+                            <table class="macro-table">
+                                <thead>
+                                    <tr>
+                                        <th>Macronutrient</th>
+                                        <th>Percentage</th>
+                                        <th>Grams</th>
+                                        <th>Calories</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="macro-table-body">
+                                </tbody>
+                            </table>
+                            
+                            <div style="margin-top: 20px;">
+                                <h4>Recommended Daily Intake</h4>
+                                <ul id="macro-recommendations"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="result" class="result-container">
+                    <h3 class="result-heading">Your Personalized Nutrition Recommendations</h3>
+                    <div id="result-content"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="features" id="about">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Why Choose NutriGuide?</h2>
+                <p>Evidence-based nutrition advice tailored to your specific needs</p>
+            </div>
+            
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Age-Specific Recommendations</h3>
+                    <p>Nutrition needs change throughout life. We provide dietary guidance specific to your age group, from childhood through senior years.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">❤️</div>
+                    <h3>Condition-Based Nutrition</h3>
+                    <p>Managing diabetes, hypertension, or other health conditions requires specific dietary approaches. Get advice tailored to your health needs.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🥘</div>
+                    <h3>Personalized Meal Plans</h3>
+                    <p>Transform recommendations into practical, delicious meal plans that fit your lifestyle, preferences, and nutritional requirements.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🧮</div>
+                    <h3>Calorie & Macronutrient Calculator</h3>
+                    <p>Calculate your daily calorie needs and optimal protein, carbohydrate, and fat distribution based on your goals and activity level.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <ul class="footer-links">
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#privacy">Privacy Policy</a></li>
+                <li><a href="#terms">Terms of Service</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <p class="copyright">© 2025 NutriGuide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        // Ensure the script runs after the DOM is fully loaded
+window.onload = function() {
+    // Tab functionality
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            this.classList.add('active');
+            document.getElementById(this.dataset.tab + '-tab').classList.add('active');
+        });
+    });
+
+    // Nutrition Plan Generator
+    const generatePlanButton = document.getElementById('generate-plan');
+    if (generatePlanButton) {
+        generatePlanButton.addEventListener('click', function() {
+            const age = document.getElementById('age').value;
+            const healthCondition = document.getElementById('health-condition').value;
+            const dietaryPreference = document.getElementById('dietary-preference').value;
+            
+            if (!age) {
+                alert('Please enter your age');
+                return;
+            }
+            
+            const resultContainer = document.getElementById('result');
+            const resultContent = document.getElementById('result-content');
+            
+            let recommendations = `<h4>Nutrition Plan for Age: ${age}</h4>`;
+            recommendations += `<p>Health Condition: ${healthCondition}</p>`;
+            recommendations += `<p>Dietary Preference: ${dietaryPreference}</p>`;
+            recommendations += '<p>Your customized nutrition plan will be generated here.</p>';
+            
+            resultContent.innerHTML = recommendations;
+            resultContainer.style.display = 'block';
+        });
+    }
+};
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all tab content
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                // Show corresponding tab content
+                document.getElementById(this.dataset.tab + '-tab').classList.add('active');
+            });
+        });
+        
+        // Nutrition Plan Generator
+        document.getElementById('generate-plan').addEventListener('click', function() {
+            const age = document.getElementById('age').value;
+            const healthCondition = document.getElementById('health-condition').value;
+            const dietaryPreference = document.getElementById('dietary-preference').value;
+            
+            if (!age) {
+                alert('Please enter your age');
+                return;
+            }
+            
+            const resultContainer = document.getElementById('result');
+            const resultContent = document.getElementById('result-content');
+            
+            // Generate recommendations based on inputs
+            let recommendations = '';
+            let ageGroup = '';
+            
+            // Determine age group
+            if (age < 18) {
+                ageGroup = 'child/adolescent';
+            } else if (age >= 18 && age < 40) {
+                ageGroup = 'young adult';
+            } else if (age >= 40 && age < 65) {
+                ageGroup = 'middle-aged adult';
+            } else {
+                ageGroup = 'senior';
+            }
+            
+            // General recommendations based on age
+            recommendations += '<h4>Age-Specific Recommendations (${age} years - ${ageGroup})</h4>';
+            recommendations += '<ul>';
+            
+            if (age < 18) {
+                recommendations += '<li>Higher caloric needs to support growth and development</li>';
+                recommendations += '<li>Adequate calcium and vitamin D for bone development</li>';
+                recommendations += '<li>Iron-rich foods, especially for adolescent girls</li>';
+                recommendations += '<li>Balanced diet with proteins, carbohydrates, and healthy fats</li>';
+            } else if (age >= 18 && age < 40) {
+                recommendations += '<li>Focus on nutrient-dense whole foods</li>';
+                recommendations += '<li>Adequate protein for muscle maintenance and recovery</li>';
+                recommendations += '<li>Iron-rich foods, especially for women of childbearing age</li>';
+                recommendations += '<li>Omega-3 fatty acids for brain and heart health</li>';
+            } else if (age >= 40 && age < 65) {
+                recommendations += '<li>Increased focus on heart-healthy foods</li>';
+                recommendations += '<li>Calcium and vitamin D for bone health</li>';
+                recommendations += '<li>Antioxidant-rich foods to combat oxidative stress</li>';
+                recommendations += '<li>Fiber-rich foods for digestive health</li>';
+            } else {
+                recommendations += '<li>Higher protein intake to prevent muscle loss</li>';
+                recommendations += '<li>Calcium and vitamin D for bone health</li>';
+                recommendations += '<li>B-vitamin rich foods for energy and cognitive function</li>';
+                recommendations += '<li>Hydration focus with decreased thirst sensation</li>';
+                recommendations += '<li>Nutrient-dense, easier to chew foods if needed</li>';
+            }
+            
+            recommendations += '</ul>';
+            
+            // Recommendations based on health condition
+            if (healthCondition !== 'none') {
+                recommendations += '<h4>Recommendations for ${healthCondition}</h4>';
+                recommendations += '<ul>';
+                
+                switch(healthCondition) {
+                    case 'diabetes':
+                        recommendations += '<li>Monitor carbohydrate intake and focus on low glycemic index foods</li>';
+                        recommendations += '<li>Include fiber-rich foods to help regulate blood sugar</li>';
+                        recommendations += '<li>Limit added sugars and refined carbohydrates</li>';
+                        recommendations += '<li>Regular meal timing to maintain stable blood glucose</li>';
+                        recommendations += '<li>Include healthy fats and lean proteins with carbohydrates</li>';
+                        break;
+                    case 'hypertension':
+                        recommendations += '<li>Follow the DASH (Dietary Approaches to Stop Hypertension) diet</li>';
+                        recommendations += '<li>Limit sodium intake to less than 2,300mg per day</li>';
+                        recommendations += '<li>Increase potassium-rich foods like bananas, potatoes, and leafy greens</li>';
+                        recommendations += '<li>Limit alcohol consumption</li>';
+                        recommendations += '<li>Include foods rich in calcium, magnesium, and fiber</li>';
+                        break;
+                    case 'cardiovascular':
+                        recommendations += '<li>Focus on heart-healthy omega-3 fatty acids</li>';
+                        recommendations += '<li>Limit saturated and trans fats</li>';
+                        recommendations += '<li>Increase soluble fiber intake</li>';
+                        recommendations += '<li>Choose lean proteins and plant-based protein sources</li>';
+                        recommendations += '<li>Include foods rich in antioxidants and phytonutrients</li>';
+                        break;
+                    case 'celiac':
+                        recommendations += '<li>Strictly avoid all sources of gluten (wheat, barley, rye)</li>';
+                        recommendations += '<li>Focus on naturally gluten-free whole foods</li>';
+                        recommendations += '<li>Check for cross-contamination in processed foods</li>';
+                        recommendations += '<li>Ensure adequate B-vitamins, iron, and fiber intake</li>';
+                        recommendations += '<li>Consider supplements if nutrient deficiencies are present</li>';
+                        break;
+                    case 'ibs':
+                        recommendations += '<li>Consider a low-FODMAP diet under professional guidance</li>';
+                        recommendations += '<li>Identify and avoid personal trigger foods</li>';
+                        recommendations += '<li>Stay well-hydrated</li>';
+                        recommendations += '<li>Include soluble fiber sources that don\'t trigger symptoms</li>';
+                        recommendations += '<li>Consider smaller, more frequent meals</li>';
+                        break;
+                    case 'kidney':
+                        recommendations += '<li>Monitor protein, potassium, phosphorus, and sodium intake</li>';
+                        recommendations += '<li>Stay adequately hydrated as recommended by your healthcare provider</li>';
+                        recommendations += '<li>Limit processed foods high in phosphate additives</li>';
+                        recommendations += '<li>Work with a renal dietitian for personalized guidance</li>';
+                        recommendations += '<li>Adjust diet based on kidney disease stage and treatment</li>';
+                        break;
+                    default:
+                        recommendations += '<li>Consult with a healthcare provider for condition-specific nutrition advice</li>';
+                        recommendations += '<li>Work with a registered dietitian for a personalized plan</li>';
+                }
+                
+                recommendations += '</ul>';
+            }
+            
+            // Dietary preference recommendations
+            recommendations += '<h4>Recommendations for ${dietaryPreference} Diet</h4>';
+            recommendations += '<ul>';
+            
+            switch(dietaryPreference) {
+                case 'omnivore':
+                    recommendations += '<li>Balance animal and plant foods with emphasis on plant diversity</li>';
+                    recommendations += '<li>Choose lean protein sources and limit processed meats</li>';
+                    recommendations += '<li>Include a variety of colorful fruits and vegetables daily</li>';
+                    recommendations += '<li>Opt for whole grains over refined grains</li>';
+                    recommendations += '<li>Include healthy fats from nuts, seeds, avocados, and olive oil</li>';
+                    break;
+                case 'vegetarian':
+                    recommendations += '<li>Ensure adequate protein through dairy, eggs, legumes, and plant proteins</li>';
+                    recommendations += '<li>Monitor vitamin B12 intake and consider supplements if needed</li>';
+                    recommendations += '<li>Include iron-rich plant foods paired with vitamin C for absorption</li>';
+                    recommendations += '<li>Ensure adequate calcium through dairy or fortified plant alternatives</li>';
+                    recommendations += '<li>Include plant sources of omega-3 fatty acids like flaxseeds and walnuts</li>';
+                    break;
+                case 'vegan':
+                    recommendations += '<li>Supplement with vitamin B12 or consume B12-fortified foods</li>';
+                    recommendations += '<li>Combine complementary proteins throughout the day</li>';
+                    recommendations += '<li>Include plant sources of iron, zinc, and calcium</li>';
+                    recommendations += '<li>Consider algae-derived omega-3 supplements for DHA and EPA</li>';
+                    recommendations += '<li>Ensure adequate vitamin D through supplements or fortified foods</li>';
+                    break;
+                case 'pescatarian':
+                    recommendations += '<li>Choose a variety of seafood, focusing on fatty fish for omega-3s</li>';
+                    recommendations += '<li>Be mindful of mercury levels in fish choices</li>';
+                    recommendations += '<li>Include plant proteins like legumes and tofu</li>';
+                    recommendations += '<li>Ensure adequate calcium through dairy or fortified alternatives</li>';
+                    recommendations += '<li>Focus on whole grains, fruits, and vegetables</li>';
+                    break;
+                case 'keto':
+                    recommendations += '<li>Focus on quality fats from avocados, olive oil, nuts, and seeds</li>';
+                    recommendations += '<li>Include adequate protein from quality sources</li>';
+                    recommendations += '<li>Select low-carb vegetables for fiber and nutrients</li>';
+                    recommendations += '<li>Monitor electrolytes, especially during transition</li>';
+                    recommendations += '<li>Stay well-hydrated</li>';
+                    break;
+                case 'paleo':
+                    recommendations += '<li>Focus on grass-fed, pasture-raised animal proteins</li>';
+                    recommendations += '<li>Include a variety of fruits and vegetables</li>';
+					break;
+				default:
+                        recommendations += '<li>Consult with a healthcare provider for condition-specific nutrition advice</li>';
+                        recommendations += '<li>Work with a registered dietitian for a personalized plan</li>';
+					}
+					recommendations += '</ul>';
+					});
+	</script>
+</body>
